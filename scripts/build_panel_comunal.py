@@ -123,7 +123,7 @@ def load_sheet(path, codes, text_codes=()):
 
 def load_alcalde():
     wb = openpyxl.load_workbook(ALCALDE_XLSX, read_only=True)
-    ws = wb["Sheet1"]
+    ws = wb.worksheets[0]  # primera hoja: el nombre cambia entre descargas (ej. "2025-2008")
     rows = ws.iter_rows(values_only=True)
     header = next(rows)
     idx = {h: i for i, h in enumerate(header)}

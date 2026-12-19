@@ -131,7 +131,7 @@ def load_mtase():
 
 def load_poblacion():
     wb = openpyxl.load_workbook(SINIM_CARAC, read_only=True)
-    ws = wb["Hoja1"]
+    ws = wb.worksheets[0]  # primera hoja: el nombre cambia entre descargas (ej. "2025-2008")
     rows = ws.iter_rows(values_only=True)
     header = next(rows)
     idx_pob = [i for i, h in enumerate(header) if h and str(h).startswith("ICAR004")][0]
