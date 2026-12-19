@@ -34,10 +34,10 @@ jobs:
         run: python3 scripts/pipeline/cargar_excel.py
 
       - name: Regenerar los datos de las maquetas (data/*.js)
-        # Mismo orden en que se construyeron originalmente. panel_comunal queda fuera por ahora:
-        # el Excel unificado de alcaldes parte en 2016 y borraría los datos 2008-2015.
+        # Mismo orden en que se construyeron originalmente (panel_comunal usa los anteriores).
+        # Alcaldes: desde 2016, según Panel_unificado_alcalde_remuneracion.xlsx.
         run: |
-          for s in administracion dotacion educacion salud social perfil \
+          for s in administracion dotacion educacion salud social perfil panel_comunal \
                    explorador_variables explorador_alcalde explorador_otros_tema; do
             echo "== build_$s"
             python3 scripts/build_$s.py
