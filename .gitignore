@@ -5,3 +5,6 @@ __pycache__/
 *.pyc
 data/remuneraciones_f*.json
 worker/.wrangler/
+
+# Generado por scripts/pipeline/cargar_excel.py (se reconstruye en ~1 minuto)
+datos/web/

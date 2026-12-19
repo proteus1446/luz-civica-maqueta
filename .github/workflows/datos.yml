@@ -1,0 +1,52 @@
+name: Actualizar datos
+
+# Se ejecuta cuando subes o cambias un Excel en datos/excel/ (también desde la web de GitHub),
+# o a mano desde la pestaña Actions -> "Actualizar datos" -> Run workflow.
+on:
+  push:
+    paths:
+      - "datos/excel/**"
+      - "scripts/pipeline/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cargar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install pandas openpyxl
+
+      - name: Convertir Excel a la base
+        run: python3 scripts/pipeline/cargar_excel.py
+
+      - name: Guardar la base actualizada en el repositorio
+        run: |
+          git config user.name "luz-civica-datos"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add datos/base
+          if git diff --cached --quiet; then
+            echo "La base no cambió."
+          else
+            git commit -m "Actualizar datos/base desde los Excel"
+            git push
+          fi
+
+      - name: Publicar los JSON de la página como descargable
+        uses: actions/upload-artifact@v4
+        with:
+          name: datos-web
+          path: datos/web
+          retention-days: 30

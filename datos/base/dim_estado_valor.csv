@@ -1,0 +1,7 @@
+id,codigo,etiqueta
+1,OK,Dato disponible
+2,NO_RECEPCIONADO,No recepcionado
+3,NO_APLICA,No aplica
+4,SIN_SERVICIO,Sin servicio
+5,SIN_DATO_OFICIAL,Sin dato oficial
+6,DESCONTINUADO,Descontinuado
