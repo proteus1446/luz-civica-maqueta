@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+import io
 import json
 import re
 import sys
@@ -351,13 +352,18 @@ def tipo_valor(ind) -> str:
 
 def escribir_csv(ruta: Path, filas, campos, comprimir=False):
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    abrir = (lambda p: gzip.open(p, "wt", encoding="utf-8", newline="")) if comprimir \
-        else (lambda p: open(p, "w", encoding="utf-8", newline=""))
-    with abrir(ruta) as f:
+    if comprimir:
+        # mtime=0: el .gz sale idéntico si los datos no cambian (sin commits vacíos).
+        with open(ruta, "wb") as crudo, gzip.GzipFile(fileobj=crudo, mode="wb", mtime=0, filename="") as gz, \
+                io.TextIOWrapper(gz, encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(filas)
+        return
+    with open(ruta, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=campos, extrasaction="ignore")
         w.writeheader()
-        for fila in filas:
-            w.writerow(fila)
+        w.writerows(filas)
 
 
 def leer_geo():
