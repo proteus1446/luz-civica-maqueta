@@ -74,12 +74,14 @@ import openpyxl
 
 from build_administracion import comuna_key, num  # reutiliza normalización ya validada
 
-SINIM_ADMIN = "/Users/cristobal/prueba/sinim/1-Administracion_finanzas.xlsx"
-SINIM_RRHH = "/Users/cristobal/prueba/sinim/2-Recursos H.xlsx"
-SINIM_EDU = "/Users/cristobal/prueba/sinim/3-Educacion.xlsx"
-SINIM_SALUD = "/Users/cristobal/prueba/sinim/4-SALUD.xlsx"
-SINIM_CARAC = "/Users/cristobal/prueba/sinim/7-caracterizacion comunal.xlsx"
-OUT_JS = "/Users/cristobal/Downloads/maqueta/data/data_dotacion.js"
+import os
+_RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raíz del repositorio
+SINIM_ADMIN = os.path.join(_RAIZ, "datos/excel/1-Administracion_finanzas.xlsx")
+SINIM_RRHH = os.path.join(_RAIZ, "datos/excel/2-Recursos_H.xlsx")
+SINIM_EDU = os.path.join(_RAIZ, "datos/excel/3-Educacion.xlsx")
+SINIM_SALUD = os.path.join(_RAIZ, "datos/excel/4-SALUD.xlsx")
+SINIM_CARAC = os.path.join(_RAIZ, "datos/excel/7-caracterizacion_comunal.xlsx")
+OUT_JS = os.path.join(_RAIZ, "data/data_dotacion.js")
 
 
 def find_col(header, code):

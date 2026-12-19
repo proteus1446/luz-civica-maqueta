@@ -36,9 +36,11 @@ import openpyxl
 
 from build_administracion import comuna_key, num
 
-SINIM_SALUD = "/Users/cristobal/prueba/sinim/4-SALUD.xlsx"
-SINIM_CARAC = "/Users/cristobal/prueba/sinim/7-caracterizacion comunal.xlsx"
-OUT_JS = "/Users/cristobal/Downloads/maqueta/data/data_salud.js"
+import os
+_RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raíz del repositorio
+SINIM_SALUD = os.path.join(_RAIZ, "datos/excel/4-SALUD.xlsx")
+SINIM_CARAC = os.path.join(_RAIZ, "datos/excel/7-caracterizacion_comunal.xlsx")
+OUT_JS = os.path.join(_RAIZ, "data/data_salud.js")
 
 
 def load_poblacion():

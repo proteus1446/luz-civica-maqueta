@@ -67,11 +67,13 @@ sys.path.insert(0, ".")
 from build_administracion import comuna_key, num
 from organismo_mapping import organismo_a_comuna_key
 
-DATA_DIR = "/Users/cristobal/Downloads/maqueta/data"
-SINIM_EDU = "/Users/cristobal/prueba/sinim/3-Educacion.xlsx"
-SINIM_RRHH = "/Users/cristobal/prueba/sinim/2-Recursos H.xlsx"
-SINIM_CEMENTERIO = "/Users/cristobal/prueba/sinim/9-Cementerio.xlsx"
-ALCALDE_XLSX = "/Users/cristobal/Downloads/Panel_alcalde_remuneracion(1).xlsx"
+import os
+_RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raíz del repositorio
+DATA_DIR = os.path.join(_RAIZ, "data")
+SINIM_EDU = os.path.join(_RAIZ, "datos/excel/3-Educacion.xlsx")
+SINIM_RRHH = os.path.join(_RAIZ, "datos/excel/2-Recursos_H.xlsx")
+SINIM_CEMENTERIO = os.path.join(_RAIZ, "datos/excel/9-Cementerio.xlsx")
+ALCALDE_XLSX = os.path.join(_RAIZ, "datos/excel/Panel_unificado_alcalde_remuneracion.xlsx")
 OUT_JS = f"{DATA_DIR}/data_panel_comunal.js"
 
 
@@ -130,7 +132,8 @@ def load_alcalde():
         if r[0] is None:
             continue
         municipio = organismo_a_comuna_key("Municipalidad de " + str(r[idx["Comuna"]]).title())
-        anio = str(r[idx["anyo"]])
+        # el Excel antiguo traía "anyo"; el panel unificado trae "año"
+        anio = str(r[idx["anyo"] if "anyo" in idx else idx["año"]])
         out[(municipio, anio)] = {
             "nombre": str(r[idx["nombre_completo"]]).title(),
             "mediana": num(r[idx["mediana_remuneracion_bruta"]]),
@@ -162,8 +165,9 @@ def main():
     cementerio = load_sheet(SINIM_CEMENTERIO, [], text_codes=["MCEM"])
     alcalde = load_alcalde()
 
+    # solo comunas con datos de remuneraciones (sin n_total, la franja muestra "sin datos")
     remun_lookup = {k: {"n_total": v.get("n_total"), "n_atipicos": v.get("n_atipicos")}
-                     for k, v in remun.items()}
+                     for k, v in remun.items() if v.get("n_total") is not None}
 
     # comunas presentes en TODOS los paneles base (administración es el ancla)
     comunas = sorted(set(admin) & set(dotacion) & set(social) & set(perfil))

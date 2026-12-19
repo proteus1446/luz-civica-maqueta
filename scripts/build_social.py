@@ -32,11 +32,13 @@ import openpyxl
 
 from build_administracion import comuna_key, num
 
-SINIM_SOCIAL = "/Users/cristobal/prueba/sinim/5-Social_y_comunitaria.xlsx"
-SINIM_ADMIN = "/Users/cristobal/prueba/sinim/1-Administracion_finanzas.xlsx"
-SINIM_CARAC = "/Users/cristobal/prueba/sinim/7-caracterizacion comunal.xlsx"
-REGIONES_JS = "/Users/cristobal/Downloads/maqueta/data/regiones_comunas.js"
-OUT_JS = "/Users/cristobal/Downloads/maqueta/data/data_social.js"
+import os
+_RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raíz del repositorio
+SINIM_SOCIAL = os.path.join(_RAIZ, "datos/excel/5-Social_y_comunitaria.xlsx")
+SINIM_ADMIN = os.path.join(_RAIZ, "datos/excel/1-Administracion_finanzas.xlsx")
+SINIM_CARAC = os.path.join(_RAIZ, "datos/excel/7-caracterizacion_comunal.xlsx")
+REGIONES_JS = os.path.join(_RAIZ, "data/regiones_comunas.js")
+OUT_JS = os.path.join(_RAIZ, "data/data_social.js")
 
 SOCIAL_CODES = ["ISOC001", "RSHNH40", "RSHNH50", "RSHNH60", "RSHNH70", "RSHNH80",
                  "RSHNH90", "RSHNH100", "RSHNHENC", "RSHNP", "RSHPMA60"]

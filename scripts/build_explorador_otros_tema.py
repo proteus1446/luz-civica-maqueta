@@ -15,7 +15,9 @@ DB.data ni ninguna otra variable.
 """
 import json
 
-EXPLORADOR = "/Users/cristobal/Downloads/maqueta/explorador-comunal.html"
+import os
+_RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raíz del repositorio
+EXPLORADOR = os.path.join(_RAIZ, "explorador-comunal.html")
 
 # ids a mover -> nuevo area
 MOVER = {

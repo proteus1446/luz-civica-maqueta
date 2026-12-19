@@ -15,8 +15,10 @@ import re
 import statistics
 import unicodedata
 
-DATA_DIR = "/Users/cristobal/Downloads/maqueta/data"
-EXPLORADOR = "/Users/cristobal/Downloads/maqueta/explorador-comunal.html"
+import os
+_RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raíz del repositorio
+DATA_DIR = os.path.join(_RAIZ, "data")
+EXPLORADOR = os.path.join(_RAIZ, "explorador-comunal.html")
 
 
 def norm_name(s):

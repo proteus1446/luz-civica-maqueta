@@ -47,12 +47,14 @@ import openpyxl
 
 from build_administracion import comuna_key, num
 
-SINIM_CARAC = "/Users/cristobal/prueba/sinim/7-caracterizacion comunal.xlsx"
-SINIM_SOCIAL = "/Users/cristobal/prueba/sinim/5-Social_y_comunitaria.xlsx"
-SINIM_TERR = "/Users/cristobal/prueba/sinim/6-Desarrollo_gestion_territorial.xlsx"
-SINIM_ADMIN = "/Users/cristobal/prueba/sinim/1-Administracion_finanzas.xlsx"
-CONTRALORIA = "/Users/cristobal/Desktop/luz _c/contraloria .xlsx"
-OUT_JS = "/Users/cristobal/Downloads/maqueta/data/data_perfil.js"
+import os
+_RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raíz del repositorio
+SINIM_CARAC = os.path.join(_RAIZ, "datos/excel/7-caracterizacion_comunal.xlsx")
+SINIM_SOCIAL = os.path.join(_RAIZ, "datos/excel/5-Social_y_comunitaria.xlsx")
+SINIM_TERR = os.path.join(_RAIZ, "datos/excel/6-Desarrollo_gestion_territorial.xlsx")
+SINIM_ADMIN = os.path.join(_RAIZ, "datos/excel/1-Administracion_finanzas.xlsx")
+CONTRALORIA = os.path.join(_RAIZ, "datos/excel/contraloria_.xlsx")
+OUT_JS = os.path.join(_RAIZ, "data/data_perfil.js")
 
 
 def find_col(header, code):

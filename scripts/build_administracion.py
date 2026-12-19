@@ -72,12 +72,14 @@ def comuna_key(municipio):
     s = s.replace("", "Ñ")
     return s
 
-SINIM_ADMIN = "/Users/cristobal/prueba/sinim/1-Administracion_finanzas.xlsx"
-SINIM_CARAC = "/Users/cristobal/prueba/sinim/7-caracterizacion comunal.xlsx"
-CONTRALORIA = "/Users/cristobal/Desktop/luz _c/contraloria .xlsx"
-OUT_JS = "/Users/cristobal/Downloads/maqueta/data/data_administracion.js"
-OUT_NOMBRES = "/Users/cristobal/Downloads/maqueta/data/nombres_comunas.js"
-OUT_REGIONES = "/Users/cristobal/Downloads/maqueta/data/regiones_comunas.js"
+import os
+_RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # raíz del repositorio
+SINIM_ADMIN = os.path.join(_RAIZ, "datos/excel/1-Administracion_finanzas.xlsx")
+SINIM_CARAC = os.path.join(_RAIZ, "datos/excel/7-caracterizacion_comunal.xlsx")
+CONTRALORIA = os.path.join(_RAIZ, "datos/excel/contraloria_.xlsx")
+OUT_JS = os.path.join(_RAIZ, "data/data_administracion.js")
+OUT_NOMBRES = os.path.join(_RAIZ, "data/nombres_comunas.js")
+OUT_REGIONES = os.path.join(_RAIZ, "data/regiones_comunas.js")
 
 
 def num(v):
