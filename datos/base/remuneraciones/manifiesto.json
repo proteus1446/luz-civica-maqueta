@@ -1,0 +1,72 @@
+{
+  "metodo": {
+    "fuente": "TA_PersonalMunicipal_2008_2025_NUEVO_LIMPIO.csv",
+    "desde": 2017,
+    "hasta": 2025,
+    "filtro": "organismo_codigo MU seguido de dígitos",
+    "unidad": "pesos nominales; remuneracion_bruta por fila de pago positiva",
+    "unidad_analisis": "registros de pago, NO personas únicas ni sueldos por jornada",
+    "percentiles": "interpolación lineal (n-1)*q sobre pagos positivos",
+    "alcance_areas": "origen declarado en el archivo, sin inferirlo desde estamento o profesión",
+    "duplicados": "No se deduplicaron pagos; una fila no acredita un contrato distinto",
+    "clasificacion": "Lectura textual exploratoria; no valida títulos ni cumplimiento legal",
+    "muestra": false,
+    "limites_histograma": [
+      0,
+      250000,
+      500000,
+      750000,
+      1000000,
+      1500000,
+      2000000,
+      3000000,
+      5000000,
+      10000000
+    ]
+  },
+  "tablas": {
+    "organismos": 324,
+    "distribuciones": 45554,
+    "meses": 31547,
+    "tramos": 455540,
+    "casos_puntuales": 15120,
+    "procedencia_casos": "CSV nacional original, segunda lectura completa con DuckDB; años 2015–2025, filas brutas positivas, nombres exactos",
+    "filas_honorarios_excluidas": 36687,
+    "casos_desde": 2015,
+    "casos_hasta": 2025
+  },
+  "archivos": {
+    "rem_casos_puntuales.csv": {
+      "bytes": 1429603,
+      "sha256": "3ee59a1994b120c540ffcfea4da1a2df5c0088b6037ab2650fc165d29712a007"
+    },
+    "rem_distribuciones.csv": {
+      "bytes": 6782248,
+      "sha256": "b1eca9b7b184dd49e277d0139590b647aa7c5721c628cecdfc9af9630a7342f3"
+    },
+    "rem_histogramas.csv": {
+      "bytes": 22439092,
+      "sha256": "39d6e664c6335d90a6c32ec6482b03a495fb5e1c169c4a1d6c35f0b7d603430f"
+    },
+    "rem_mensual.csv": {
+      "bytes": 971254,
+      "sha256": "b84d4c789ef9f2a5347a1995b5958dc1a570edbce3b24412deca5fe6f19b648e"
+    },
+    "rem_organismos.csv": {
+      "bytes": 11091,
+      "sha256": "e05f45d5f382bf6352d533a0b96900f9afb0798c368c6177accedfc590c5521e"
+    }
+  },
+  "fuente": {
+    "nombre": "TA_PersonalMunicipal_2008_2025_NUEVO_LIMPIO.csv",
+    "bytes": 12794124362
+  },
+  "validaciones": {
+    "auditoria_original_completa": true,
+    "casos_original_completo": true,
+    "pruebas_unitarias": 7,
+    "claves_csv_y_catalogo": true,
+    "carga_supabase_ejecutada": false,
+    "subida_github_completada": false
+  }
+}

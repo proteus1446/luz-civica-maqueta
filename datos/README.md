@@ -57,3 +57,33 @@ python3 scripts/pipeline/cargar_excel.py
 
 Cada serie `v` es una lista alineada con `anios`. Si algún año no tiene dato, `e` dice por qué
 (1 = OK, 2 = No recepcionado, 3 = No aplica, 4 = Sin servicio, 5 = Sin dato oficial, 6 = Descontinuado).
+
+## Remuneraciones (proceso aparte)
+
+Las remuneraciones salen del CSV nacional de Transparencia (`TA_PersonalMunicipal_*.csv`, ~12 GB, 31 millones
+de pagos). Es demasiado grande para GitHub, así que **esta parte no se actualiza sola**: se corre una vez
+al año en tu computador y se suben los resultados.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r scripts/remuneraciones/requirements.txt
+python scripts/remuneraciones/preparar_entrega.py \
+  --fuente "/ruta/TA_PersonalMunicipal_2008_2025_NUEVO_LIMPIO.csv" \
+  --salida "salida/entrega_2026" --desde 2017 --hasta 2026 --casos-desde 2015 \
+  --web "."
+```
+
+Eso actualiza `data/data_distribucion_registros.js` y `data/data_remuneraciones.js` (lo que usa
+`remuneraciones.html`). Después sube esos archivos y los CSV de `salida/` comprimidos a
+`datos/base/remuneraciones/`. Detalle completo en `docs/INSTRUCCIONES_TECNICO.md`.
+
+| Archivo en `datos/base/remuneraciones/` | Una fila es |
+|---|---|
+| `rem_organismos.csv.gz` | Un municipio (código MU) |
+| `rem_distribuciones.csv.gz` | Comuna/año/área/vínculo: conteo, suma y percentiles |
+| `rem_mensual.csv.gz` | Comuna/año/mes |
+| `rem_histogramas.csv.gz` | Un tramo de montos de cada distribución |
+| `rem_casos_puntuales.csv.gz` | Los 5 mayores pagos de 1–2 meses por comuna/año |
+| `manifiesto.json` | Método, conteos y hashes de la entrega |
+
+`supabase/remuneraciones.sql` crea estas tablas en Supabase si algún día se quieren cargar allí (opcional).
